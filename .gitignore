@@ -5,6 +5,8 @@
 !/web-ai-project02/
 /web-ai-project02/*
 !/web-ai-project02/tlias-web-management/
+!/web-ai-project02/aliyun-oss-spring-boot-autoconfigure/
+!/web-ai-project02/aliyun-oss-spring-boot-starter/
 
 # IDE、日志和构建产物
 **/.idea/
