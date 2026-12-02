@@ -1,0 +1,26 @@
+# 只上传下面两个项目
+/*
+!/.gitignore
+!/vue-tlias-management/
+!/web-ai-project02/
+/web-ai-project02/*
+!/web-ai-project02/tlias-web-management/
+
+# IDE、日志和构建产物
+**/.idea/
+**/.vscode/
+**/logs/
+**/target/
+**/dist/
+**/node_modules/
+**/.eslintcache
+
+# 密钥和本地配置
+AccessKey.txt
+.env
+.env.*
+**/.env
+**/.env.*
+**/application-local.*
+
+/web-ai-project02/tlias-web-management/src/main/resources/application.yml

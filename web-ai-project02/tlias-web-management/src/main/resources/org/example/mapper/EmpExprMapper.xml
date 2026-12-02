@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="org.example.mapper.EmpExprMapper">
+
+    <insert id="insertBatch">
+        insert into emp_expr(emp_id,begin,end,company,job) VALUES
+        <foreach collection="exprList" item="expr" separator=","> <!-- collection:集合名称，item：集合遍历出来的元素，separator:每一项遍历的分隔符 -->
+            (#{expr.empId},#{expr.begin},#{expr.end},#{expr.company},#{expr.job})
+        </foreach>
+
+
+    </insert>
+
+    <!--批量删除员工及工作经历-->
+    <delete id="deleteByEmpIds">
+        delete from emp_expr where emp_id in
+        <foreach collection="ids" item="emp_id" separator="," open="(" close=")">
+            #{emp_id}
+        </foreach>
+    </delete>
+
+    <!--修改员工数据回显-->
+    <select id="getByExprId" resultType="org.example.pojo.EmpExpr">
+        select * from emp_expr where emp_id = #{empId}
+    </select>
+
+</mapper>

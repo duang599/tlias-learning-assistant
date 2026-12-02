@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="org.example.mapper.EmpMapper">
+    <!-- 根据ID更新员工基本信息 -->
+    <update id="update">
+        update emp
+        <set>
+            <if test="username != null and username != ''">username = #{username},</if>
+            <if test="name != null and name != ''">name = #{name},</if>
+            <if test="gender != null ">gender = #{gender},</if>
+            <if test="phone != null and phone != ''">phone = #{phone},</if>
+            <if test="job != null ">job = #{job},</if>
+            <if test="salary != null">salary = #{salary},</if>
+            <if test="image != null and image != ''">image = #{image},</if>
+            <if test="entryDate != null">entry_date = #{entryDate},</if>
+            <if test="deptId != null">dept_id = #{deptId},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+        </set>
+        where id = #{id}
+    </update>
+
+
+
+    <!--批量删除员工及工作经历-->
+    <delete id="deleteByIds">
+        delete from emp where id in
+        <foreach collection="ids" item="id" separator="," open="(" close=")">
+            #{id}
+        </foreach>
+
+
+    </delete>
+
+    <select id="list" resultType="org.example.pojo.Emp">
+        select e.*, d.name deptName from emp e left join dept d on e.dept_id = d.id
+        <where>
+        <if test="name != null and name != ''">
+            e.name like concat('%',#{name},'%')
+        </if>
+        <if test="gender!=null">
+            and e.gender = #{gender}
+        </if>
+        <if test="begin!=null and end != null">
+            and e.entry_date between #{begin} and #{end}
+        </if>
+        </where>
+        order by e.update_time desc
+    </select>
+
+    <!--修改员工数据回显-->
+    <select id="getById" resultType="org.example.pojo.Emp">
+        select e.*,d.name deptName
+        from emp e left join dept d on e.dept_id = d.id
+        where e.id = #{id}
+    </select>
+
+    <!-- 统计员工职位人数-->
+    <select id="countEmpJobData" resultType="java.util.Map">
+        select
+        (case  when job=1 then '班主任'
+        when job=2 then '讲师'
+        when job=3 then '学工主管'
+        when job=4 then '教研主管'
+        when job=5 then '咨询师'
+        else '其他' end) pos,
+        count(*) num
+        from emp
+        group by job;
+
+    </select>
+    <select id="countEmpGenderData" resultType="java.util.Map">
+        select if(gender = 1,'男性员工','女性员工') 性别
+        ,count(*) 人数
+        from emp
+        group by gender;
+    </select>
+
+
+</mapper>

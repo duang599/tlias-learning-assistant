@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<configuration scan="false" debug="false">
+
+    <!-- ==================== 全局变量 ==================== -->
+    <!-- 日志文件存放目录。默认在项目运行目录下的 logs 文件夹；可用 JVM 参数 -Dlog.path=/xxx/logs 覆盖 -->
+    <property name="LOG_HOME" value="${log.path:-./logs}"/>
+    <property name="LOG_PATTERN" value="%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{50} - %msg%n"/>
+
+    <!-- ==================== 控制台输出 ==================== -->
+    <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder>
+            <pattern>${LOG_PATTERN}</pattern>
+            <charset>UTF-8</charset>
+        </encoder>
+    </appender>
+
+    <!-- ==================== 文件输出：按时间 + 按大小滚动 ==================== -->
+    <appender name="FILE" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <!-- 当前正在写入的日志文件名 -->
+        <file>${LOG_HOME}/tlias-web-management.log</file>
+        <rollingPolicy class="ch.qos.logback.core.rolling.SizeAndTimeBasedRollingPolicy">
+            <!-- 归档文件名：%d 日期，%i 同一天内的第几个文件，.gz 表示压缩存储 -->
+            <fileNamePattern>${LOG_HOME}/tlias-web-management.log.%d{yyyy-MM-dd}.%i.gz</fileNamePattern>
+            <!-- 单个日志文件最大 10MB，超过后切分 -->
+            <maxFileSize>10MB</maxFileSize>
+            <!-- 日志保留天数 -->
+            <maxHistory>30</maxHistory>
+            <!-- 所有归档文件的总大小上限，超出后删除最旧的 -->
+            <totalSizeCap>10MB</totalSizeCap>
+            <!-- 启动时清理过期日志 -->
+            <cleanHistoryOnStart>true</cleanHistoryOnStart>
+        </rollingPolicy>
+        <encoder>
+            <pattern>${LOG_PATTERN}</pattern>
+            <charset>UTF-8</charset>
+        </encoder>
+    </appender>
+
+    <!-- ==================== 包级别日志 ==================== -->
+    <!-- 业务代码：debug 级别，方便观察 Service / Mapper 的调用链路 -->
+    <logger name="org.example" level="debug"/>
+    <!-- MyBatis 执行 SQL 的日志（生效前提：application.yml 中 log-impl 使用 Slf4jImpl） -->
+    <logger name="org.example.mapper" level="debug"/>
+
+    <!-- ==================== 根日志：未单独指定的包走这里 ==================== -->
+    <!-- level后面跟日志输出的级别，需要大于等于level后的级别才会在日志中输出 -->
+    <root level="info">
+        <appender-ref ref="CONSOLE"/>
+        <appender-ref ref="FILE"/>
+    </root>
+
+</configuration>
